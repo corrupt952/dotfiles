@@ -92,6 +92,8 @@ RIPGREP_CONFIG_PATH = "{{ env.HOME }}/.config/ripgrep/ripgreprc"
 "~/.config/zsh/.zshenv" = { source = "../../modules/zsh/zshenv" }
 "~/.config/zsh/.zshrc" = { source = "../../modules/zsh/zshrc" }
 "~/.config/zsh/abbr.zsh" = { source = "../../modules/zsh/abbr.zsh" }
+"~/.gemini/config/AGENTS.md" = { source = "../../modules/agent-rules.md" }
+"~/.gemini/config/GEMINI.md" = { source = "../../modules/antigravity/global-rules.md" }
 "~/.irbrc" = { source = "../../modules/ruby/irbrc" }
 "~/.local/bin/tmux-kubectl" = { source = "../../modules/tmux/kubectl.sh" }
 "~/.local/libexec/claude-bash-guard" = { source = "../../modules/claude/claude-bash-guard.py" }
