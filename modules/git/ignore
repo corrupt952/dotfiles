@@ -83,6 +83,9 @@ fabric.properties
 # NodeJS
 node_modules/
 
+# Python
+__pycache__/
+
 # Serverless Framework
 .serverless/
 
