@@ -180,7 +180,8 @@
         "~/.bun",
         "{{ env.HOME }}/.config/claude/output-styles",
         "~/Obsidian",
-        "~/Library/Caches"
+        "~/Library/Caches",
+        "~/Workspace/**/.git"
       ],
       "denyRead": [
         "~/.aws",
