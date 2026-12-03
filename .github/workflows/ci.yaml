@@ -17,9 +17,6 @@ defaults:
   run:
     shell: bash
 
-env:
-  MISE_IGNORED_CONFIG_PATHS: ${{ github.workspace }}/mise.toml
-
 jobs:
   lint:
     name: Lint

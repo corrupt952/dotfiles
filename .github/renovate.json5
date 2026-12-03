@@ -23,7 +23,7 @@
   customManagers: [
     {
       customType: "regex",
-      managerFilePatterns: ["/^mise\\.toml$/"],
+      managerFilePatterns: ["/^config\\/mise\\/config\\.toml$/"],
       matchStrings: [
         'url = "https://github\\.com/(?<depName>[^"]+)\\.git", ref = "(?<currentValue>[^"]+)"',
       ],

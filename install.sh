@@ -14,7 +14,9 @@ else
   DOTFILES_DIR="${DOTFILES_DIR:-$HOME/Workspace/corrupt952/dotfiles}"
 fi
 readonly DOTFILES_DIR
-readonly MISE_LOCAL_CONFIG="$DOTFILES_DIR/mise.local.toml"
+readonly MISE_CONFIG_DIR="$DOTFILES_DIR/config/mise"
+readonly MISE_LOCAL_CONFIG="$MISE_CONFIG_DIR/config.local.toml"
+readonly LEGACY_MISE_LOCAL_CONFIG="$DOTFILES_DIR/mise.local.toml"
 
 warn_1password_app() {
   if [[ -d /Applications/1Password.app ]]; then
@@ -122,6 +124,11 @@ write_local_config() {
     return
   fi
 
+  if [[ -f "$LEGACY_MISE_LOCAL_CONFIG" ]]; then
+    /bin/mv -- "$LEGACY_MISE_LOCAL_CONFIG" "$MISE_LOCAL_CONFIG"
+    return
+  fi
+
   printf '[dotfiles]\n' > "$MISE_LOCAL_CONFIG"
   /bin/chmod 600 "$MISE_LOCAL_CONFIG"
 }
@@ -129,11 +136,13 @@ write_local_config() {
 link_mise_config() {
   local config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/mise"
 
-  if [[ -L "$config_dir" && "$(/usr/bin/readlink "$config_dir")" == "$DOTFILES_DIR" ]]; then
+  if [[ -L "$config_dir" && "$(/usr/bin/readlink "$config_dir")" == "$MISE_CONFIG_DIR" ]]; then
     return
   fi
 
-  if [[ -d "$config_dir" && ! -L "$config_dir" ]]; then
+  if [[ -L "$config_dir" && "$(/usr/bin/readlink "$config_dir")" == "$DOTFILES_DIR" ]]; then
+    /bin/rm -- "$config_dir"
+  elif [[ -d "$config_dir" && ! -L "$config_dir" ]]; then
     if ! /bin/rmdir "$config_dir" 2>/dev/null; then
       echo "$config_dir is not empty. Move it aside and run this script again." >&2
       exit 1
@@ -144,7 +153,7 @@ link_mise_config() {
   fi
 
   /bin/mkdir -p "$(dirname -- "$config_dir")"
-  /bin/ln -s "$DOTFILES_DIR" "$config_dir"
+  /bin/ln -s "$MISE_CONFIG_DIR" "$config_dir"
 }
 
 install_nix() {

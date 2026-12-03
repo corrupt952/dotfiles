@@ -71,31 +71,31 @@ FZF_DEFAULT_OPTS = "--exact --cycle --ansi --height=70% --layout=reverse --borde
 RIPGREP_CONFIG_PATH = "{{ env.HOME }}/.config/ripgrep/ripgreprc"
 
 [dotfiles]
-"~/.agents/plugins/marketplace.json" = { source = "modules/codex/marketplace.json" }
-"~/.codex/AGENTS.md" = { source = "modules/agent-rules.md" }
-"~/.config/claude/CLAUDE.md" = { source = "modules/agent-rules.md" }
-"~/.config/claude/mods" = { source = "modules/claude/mods" }
-"~/.config/claude/output-styles/Global Rules.md" = { source = "modules/claude/global-rules.md" }
-"~/.config/claude/settings.json" = { source = "modules/claude/settings.json", mode = "template" }
-"~/.config/container/config.toml" = { source = "modules/container/config.toml" }
-"~/.config/direnv/direnvrc" = { source = "modules/direnv/direnvrc" }
-"~/.config/dirigo/settings.json" = { source = "modules/dirigo/settings.json", mode = "template" }
-"~/.config/fd/ignore" = { source = "modules/fd/ignore" }
-"~/.config/git/config" = { source = "modules/git/config" }
-"~/.config/git/hooks/pre-push" = { source = "modules/git/pre-push.sh" }
-"~/.config/git/ignore" = { source = "modules/git/ignore" }
-"~/.config/git/scripts/git-delete-branch" = { source = "modules/git/delete-branch.sh" }
-"~/.config/git/scripts/git-select-branch" = { source = "modules/git/select-branch.sh" }
-"~/.config/git/scripts/git-ssh" = { source = "modules/git/ssh.sh" }
-"~/.config/ripgrep/ripgreprc" = { source = "modules/ripgrep/ripgreprc" }
-"~/.config/tmux/tmux.conf" = { source = "modules/tmux/tmux.conf" }
-"~/.config/zsh/.zshenv" = { source = "modules/zsh/zshenv" }
-"~/.config/zsh/.zshrc" = { source = "modules/zsh/zshrc" }
-"~/.config/zsh/abbr.zsh" = { source = "modules/zsh/abbr.zsh" }
-"~/.irbrc" = { source = "modules/ruby/irbrc" }
-"~/.local/bin/tmux-kubectl" = { source = "modules/tmux/kubectl.sh" }
-"~/.local/libexec/claude-bash-guard" = { source = "modules/claude/claude-bash-guard.py" }
-"~/.zshenv" = { source = "modules/zsh/zshenv-home" }
+"~/.agents/plugins/marketplace.json" = { source = "../../modules/codex/marketplace.json" }
+"~/.codex/AGENTS.md" = { source = "../../modules/agent-rules.md" }
+"~/.config/claude/CLAUDE.md" = { source = "../../modules/agent-rules.md" }
+"~/.config/claude/mods" = { source = "../../modules/claude/mods" }
+"~/.config/claude/output-styles/Global Rules.md" = { source = "../../modules/claude/global-rules.md" }
+"~/.config/claude/settings.json" = { source = "../../modules/claude/settings.json", mode = "template" }
+"~/.config/container/config.toml" = { source = "../../modules/container/config.toml" }
+"~/.config/direnv/direnvrc" = { source = "../../modules/direnv/direnvrc" }
+"~/.config/dirigo/settings.json" = { source = "../../modules/dirigo/settings.json", mode = "template" }
+"~/.config/fd/ignore" = { source = "../../modules/fd/ignore" }
+"~/.config/git/config" = { source = "../../modules/git/config" }
+"~/.config/git/hooks/pre-push" = { source = "../../modules/git/pre-push.sh" }
+"~/.config/git/ignore" = { source = "../../modules/git/ignore" }
+"~/.config/git/scripts/git-delete-branch" = { source = "../../modules/git/delete-branch.sh" }
+"~/.config/git/scripts/git-select-branch" = { source = "../../modules/git/select-branch.sh" }
+"~/.config/git/scripts/git-ssh" = { source = "../../modules/git/ssh.sh" }
+"~/.config/ripgrep/ripgreprc" = { source = "../../modules/ripgrep/ripgreprc" }
+"~/.config/tmux/tmux.conf" = { source = "../../modules/tmux/tmux.conf" }
+"~/.config/zsh/.zshenv" = { source = "../../modules/zsh/zshenv" }
+"~/.config/zsh/.zshrc" = { source = "../../modules/zsh/zshrc" }
+"~/.config/zsh/abbr.zsh" = { source = "../../modules/zsh/abbr.zsh" }
+"~/.irbrc" = { source = "../../modules/ruby/irbrc" }
+"~/.local/bin/tmux-kubectl" = { source = "../../modules/tmux/kubectl.sh" }
+"~/.local/libexec/claude-bash-guard" = { source = "../../modules/claude/claude-bash-guard.py" }
+"~/.zshenv" = { source = "../../modules/zsh/zshenv-home" }
 
 [bootstrap.files."/etc/pam.d/sudo_local"]
 content = """

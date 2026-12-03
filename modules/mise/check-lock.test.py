@@ -76,7 +76,12 @@ class CheckLockTests(unittest.TestCase):
 
     def test_repository_config_is_locked(self):
         result = subprocess.run(
-            [sys.executable, str(SCRIPT), str(REPO / "mise.toml"), str(REPO / "mise.lock")],
+            [
+                sys.executable,
+                str(SCRIPT),
+                str(REPO / "config/mise/config.toml"),
+                str(REPO / "config/mise/mise.lock"),
+            ],
             capture_output=True,
             text=True,
         )
