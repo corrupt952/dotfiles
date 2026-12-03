@@ -573,6 +573,74 @@ def git_subcommand(command: Command) -> str | None:
     return None
 
 
+def git_split(command: Command) -> tuple[tuple[str, ...], str | None, tuple[str, ...]]:
+    skip = False
+    for index, arg in enumerate(command.args):
+        if skip:
+            skip = False
+        elif arg in GIT_VALUE_FLAGS:
+            skip = True
+        elif not arg.startswith("-"):
+            return command.args[:index], arg, command.args[index + 1 :]
+    return command.args, None, ()
+
+
+def git_has_short(rest: Sequence[str], letter: str, value_letters: str = "") -> bool:
+    for arg in rest:
+        if arg == "--":
+            return False
+        if arg.startswith("-") and not arg.startswith("--"):
+            for char in arg[1:]:
+                if char == letter:
+                    return True
+                if char in value_letters:
+                    break
+    return False
+
+
+def git_has_long(rest: Sequence[str], name: str) -> bool:
+    for arg in rest:
+        if arg == "--":
+            return False
+        if arg.startswith("--") and arg[2:].split("=", 1)[0] == name:
+            return True
+    return False
+
+
+COMMIT_VALUE_LETTERS = "mFCctuS"
+
+
+def stages_everything(command: Command) -> bool:
+    _, sub, rest = git_split(command)
+    if sub == "add":
+        if git_has_short(rest, "A") or git_has_long(rest, "all"):
+            return True
+        return any(arg in {".", "./"} for arg in rest)
+    if sub == "commit":
+        return git_has_short(rest, "a", COMMIT_VALUE_LETTERS) or git_has_long(rest, "all")
+    return False
+
+
+SIGNING_SUBCOMMANDS = frozenset(
+    {"commit", "rebase", "merge", "cherry-pick", "revert", "am", "tag", "pull"}
+)
+SIGNING_OFF = frozenset({"false", "0", "no", "off"})
+
+
+def skips_signing(command: Command) -> bool:
+    before, sub, rest = git_split(command)
+    if sub not in SIGNING_SUBCOMMANDS:
+        return False
+    if git_has_long(rest, "no-gpg-sign"):
+        return True
+    for index, arg in enumerate(before[:-1]):
+        if arg == "-c":
+            key, _, value = before[index + 1].partition("=")
+            if key.lower().endswith(".gpgsign") and value.lower() in SIGNING_OFF:
+                return True
+    return False
+
+
 TMUX_DETACHED: dict[str, str] = {
     "new-session": "d",
     "new": "d",
@@ -712,6 +780,77 @@ RULES: Sequence[Rule] = (
             "with no way back. Use git restore to discard specific files, git "
             "revert to undo a commit, or git reset --soft to move HEAD while "
             "keeping the working tree."
+        ),
+    ),
+    Rule(
+        id="git-add-all",
+        names=frozenset({"git"}),
+        predicate=stages_everything,
+        message=(
+            "Staging everything with git add -A, git add . or git commit -a is "
+            "blocked by a static rule in settings.json. Nobody blocked this "
+            "interactively. It sweeps in whatever else is dirty in the tree: a "
+            "background job's output, editor settings, generated files, secrets. "
+            "Stage the files you changed by name, `git add path/to/file`, and "
+            "check `git diff --cached --stat` before committing."
+        ),
+    ),
+    Rule(
+        id="git-add-force",
+        names=frozenset({"git"}),
+        predicate=lambda c: git_split(c)[1] == "add"
+        and (git_has_short(git_split(c)[2], "f") or git_has_long(git_split(c)[2], "force")),
+        message=(
+            "git add -f is blocked by a static rule in settings.json. Nobody "
+            "blocked this interactively. It overrides .gitignore, which is how "
+            "binaries that belong in DVC or secrets that were ignored on purpose "
+            "end up in history. Register a binary with `dvc add` and commit the "
+            ".dvc pointer instead; if a path is ignored by mistake, fix the "
+            ".gitignore entry or tell the user."
+        ),
+    ),
+    Rule(
+        id="git-skip-signing",
+        names=frozenset({"git"}),
+        predicate=skips_signing,
+        message=(
+            "Skipping commit signing with --no-gpg-sign or -c commit.gpgsign=false "
+            "is blocked by a static rule in settings.json. Nobody blocked this "
+            "interactively. A signing failure is usually a locked 1Password agent "
+            "that cannot show its prompt from a background process. Do not route "
+            "around it: ask the user to unlock the agent, then run the same "
+            "commit again."
+        ),
+    ),
+    Rule(
+        id="kill-by-name",
+        names=frozenset({"pkill", "killall", "pgrep", "pidof"}),
+        predicate=lambda c: c.substituted
+        if c.program in {"pgrep", "pidof"}
+        else not c.only_prints_info(),
+        message=(
+            "Killing processes by name or pattern with pkill, killall or kill "
+            "$(pgrep ...) is blocked by a static rule in settings.json. Nobody "
+            "blocked this interactively. A pattern also hits processes this "
+            "session did not start: the user's editor, another agent's server, "
+            "the Unity or Godot instance somebody else has open. Kill only pids "
+            "you started, `kill <pid>` with the pid you recorded when you "
+            "launched it, or stop a run_in_background task with TaskStop."
+        ),
+    ),
+    Rule(
+        id="dvc-gc",
+        names=frozenset({"dvc"}),
+        predicate=lambda c: c.positionals()[:1] == ["gc"]
+        and not set(c.args) & {"-h", "--help"},
+        message=(
+            "dvc gc is blocked by a static rule in settings.json. Nobody blocked "
+            "this interactively. It deletes every cached object the current "
+            "workspace does not reference, and with -c the same from the remote. "
+            "When the store is shared, other checkouts' data goes with it and "
+            "cannot be recovered. Use `dvc "
+            "status` or `dvc diff` to inspect, and tell the user if the store "
+            "needs cleaning."
         ),
     ),
     Rule(

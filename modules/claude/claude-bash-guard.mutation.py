@@ -855,6 +855,130 @@ MUTATIONS: dict[str, tuple[str, str]] = {
         '            (flag_value(command, "--format") or "").lower() == "json"',
         '            flag_value(command, "--format") is not None',
     ),
+    "add-all: -A not read": (
+        '        if git_has_short(rest, "A") or git_has_long(rest, "all"):',
+        '        if git_has_long(rest, "all"):',
+    ),
+    "add-all: --all not read": (
+        '        if git_has_short(rest, "A") or git_has_long(rest, "all"):',
+        '        if git_has_short(rest, "A"):',
+    ),
+    "add-all: dot not read": (
+        '        return any(arg in {".", "./"} for arg in rest)',
+        "        return False",
+    ),
+    "add-all: ./ not read": (
+        '        return any(arg in {".", "./"} for arg in rest)',
+        '        return any(arg in {"."} for arg in rest)',
+    ),
+    "add-all: any dotted path counts": (
+        '        return any(arg in {".", "./"} for arg in rest)',
+        '        return any(arg.startswith(".") for arg in rest)',
+    ),
+    "add-all: commit -a not read": (
+        '        return git_has_short(rest, "a", COMMIT_VALUE_LETTERS) or git_has_long(rest, "all")',
+        '        return git_has_long(rest, "all")',
+    ),
+    "add-all: commit --all not read": (
+        '        return git_has_short(rest, "a", COMMIT_VALUE_LETTERS) or git_has_long(rest, "all")',
+        '        return git_has_short(rest, "a", COMMIT_VALUE_LETTERS)',
+    ),
+    "add-all: message text read as flags": (
+        'COMMIT_VALUE_LETTERS = "mFCctuS"',
+        'COMMIT_VALUE_LETTERS = ""',
+    ),
+    "add-all: commit never checked": (
+        '    if sub == "commit":\n        return git_has_short',
+        '    if False:\n        return git_has_short',
+    ),
+    "add-all: git global flags read as the subcommand": (
+        '        elif arg in GIT_VALUE_FLAGS:\n            skip = True\n        elif not arg.startswith("-"):\n            return command.args[:index], arg',
+        '        elif not arg.startswith("-"):\n            return command.args[:index], arg',
+    ),
+    "git flags: pathspec after -- read as a flag": (
+        '        if arg == "--":\n            return False\n        if arg.startswith("-") and not arg.startswith("--"):',
+        '        if arg.startswith("-") and not arg.startswith("--"):',
+    ),
+    "add-force: -f not read": (
+        '        and (git_has_short(git_split(c)[2], "f") or git_has_long(git_split(c)[2], "force")),',
+        '        and git_has_long(git_split(c)[2], "force"),',
+    ),
+    "add-force: --force not read": (
+        '        and (git_has_short(git_split(c)[2], "f") or git_has_long(git_split(c)[2], "force")),',
+        '        and git_has_short(git_split(c)[2], "f"),',
+    ),
+    "add-force: any subcommand": (
+        '        predicate=lambda c: git_split(c)[1] == "add"\n        and (git_has_short',
+        '        predicate=lambda c: git_split(c)[1] in {"add", "rm"}\n        and (git_has_short',
+    ),
+    "signing: --no-gpg-sign not read": (
+        '    if git_has_long(rest, "no-gpg-sign"):',
+        "    if False:",
+    ),
+    "signing: -c config not read": (
+        '        if arg == "-c":\n            key, _, value',
+        '        if False:\n            key, _, value',
+    ),
+    "signing: any subcommand": (
+        "    if sub not in SIGNING_SUBCOMMANDS:",
+        "    if sub is None:",
+    ),
+    "signing: commit only": (
+        '    {"commit", "rebase", "merge", "cherry-pick", "revert", "am", "tag", "pull"}',
+        '    {"commit"}',
+    ),
+    "signing: gpgsign=true counts": (
+        "value.lower() in SIGNING_OFF",
+        'value != ""',
+    ),
+    "signing: value compared case-sensitively": (
+        "value.lower() in SIGNING_OFF",
+        "value in SIGNING_OFF",
+    ),
+    "signing: key compared case-sensitively": (
+        'key.lower().endswith(".gpgsign")',
+        'key.endswith(".gpgsign")',
+    ),
+    "signing: only commit.gpgsign": (
+        'key.lower().endswith(".gpgsign")',
+        'key.lower() == "commit.gpgsign"',
+    ),
+    "kill: pkill not covered": (
+        'names=frozenset({"pkill", "killall", "pgrep", "pidof"}),',
+        'names=frozenset({"killall", "pgrep", "pidof"}),',
+    ),
+    "kill: killall not covered": (
+        'names=frozenset({"pkill", "killall", "pgrep", "pidof"}),',
+        'names=frozenset({"pkill", "pgrep", "pidof"}),',
+    ),
+    "kill: pgrep substitution not read": (
+        "        predicate=lambda c: c.substituted\n        if c.program",
+        "        predicate=lambda c: False\n        if c.program",
+    ),
+    "kill: bare pgrep counts": (
+        "        predicate=lambda c: c.substituted\n        if c.program",
+        "        predicate=lambda c: True\n        if c.program",
+    ),
+    "kill: pidof substitution not read": (
+        'if c.program in {"pgrep", "pidof"}',
+        'if c.program in {"pgrep"}',
+    ),
+    "kill: info flags counted": (
+        "        else not c.only_prints_info(),",
+        "        else True,",
+    ),
+    "dvc-gc: any position counts": (
+        '        predicate=lambda c: c.positionals()[:1] == ["gc"]',
+        '        predicate=lambda c: "gc" in c.positionals()',
+    ),
+    "dvc-gc: help counted": (
+        '        and not set(c.args) & {"-h", "--help"},',
+        "        and True,",
+    ),
+    "dvc-gc: rule never matches": (
+        '        predicate=lambda c: c.positionals()[:1] == ["gc"]',
+        "        predicate=lambda c: False and c.positionals()[:1] == []",
+    ),
 }
 
 
