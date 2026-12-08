@@ -48,7 +48,7 @@ add-zsh-hook chpwd chpwd_recent_dirs
 autoload -Uz colors
 colors
 autoload -Uz vcs_info
-zstyle ':vcs_info:*' enable git svn hg
+zstyle ':vcs_info:*' enable git
 zstyle ':vcs_info:*' formats '* %b'
 zstyle ':vcs_info:*' actionformats '[%b|%a]'
 zstyle ':vcs_info:(svn)' branchformat '%b%r'
@@ -155,7 +155,7 @@ set_opts=(
   HIST_FCNTL_LOCK APPEND_HISTORY EXTENDED_HISTORY HIST_IGNORE_ALL_DUPS
   HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_SAVE_NO_DUPS SHARE_HISTORY autocd
   NO_HIST_EXPIRE_DUPS_FIRST NO_HIST_FIND_NO_DUPS AUTO_LIST AUTO_MENU AUTO_PUSHD
-  BANG_HIST HIST_FCNTL_LOCK HIST_NO_STORE HIST_REDUCE_BLANKS HIST_VERIFY
+  BANG_HIST HIST_NO_STORE HIST_REDUCE_BLANKS HIST_VERIFY
   LIST_PACKED LIST_TYPES MAGIC_EQUAL_SUBST NO_BEEP NOTIFY PRINT_EIGHT_BIT
   PROMPT_SUBST
 )
