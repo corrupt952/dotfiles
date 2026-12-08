@@ -77,10 +77,12 @@
 
 [core]
 	editor = "vim"
+	fsmonitor = true
 	hooksPath = "~/.config/git/hooks"
 	precomposeunicode = true
 	quotepath = false
 	sshCommand = "~/.config/git/scripts/git-ssh"
+	untrackedCache = true
 	whitespace = "-indent-with-non-tab,trailing-space,cr-at-eol"
 
 [credential]
@@ -93,14 +95,21 @@
 [diff]
 	algorithm = "histogram"
 
+[feature]
+	manyFiles = true
+
 [fetch]
 	prune = true
+	writeCommitGraph = true
 
 [filter "lfs"]
 	clean = "git-lfs clean -- %f"
 	process = "git-lfs filter-process"
 	required = true
 	smudge = "git-lfs smudge -- %f"
+
+[gc]
+	writeCommitGraph = true
 
 [help]
 	autocorrect = "prompt"
