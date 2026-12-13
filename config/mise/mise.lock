@@ -566,14 +566,14 @@ url = "https://github.com/newren/git-filter-repo/releases/download/v2.47.0/git-f
 url_api = "https://api.github.com/repos/newren/git-filter-repo/releases/assets/210902120"
 
 [[tools."github:tang3cko/Caim"]]
-version = "2.1.1"
+version = "2.1.2"
 backend = "github:tang3cko/Caim"
-specifiers = ["2.1.1"]
+specifiers = ["2.1.2"]
 
 [tools."github:tang3cko/Caim"."platforms.macos-arm64"]
-checksum = "sha256:775c049b57c17b0ef0de87c3dafb8872061f51579dd8276b67c9122fe6f1416d"
-url = "https://github.com/tang3cko/Caim/releases/download/v2.1.1/caim-v2.1.1-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/tang3cko/Caim/releases/assets/844561659"
+checksum = "sha256:fd4bd993a2ba767b58f5d6ed5a43ad693834f73ff548f5a2b11df25122b0ee62"
+url = "https://github.com/tang3cko/Caim/releases/download/v2.1.2/caim-v2.1.2-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/tang3cko/Caim/releases/assets/863619259"
 provenance = "github-attestations"
 
 [[tools.jactionlint]]
