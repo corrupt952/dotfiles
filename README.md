@@ -30,7 +30,7 @@ The script runs only once it has been downloaded in full. It:
 2. Installs mise to `~/.local/bin/mise` and checks its Developer ID signature and notarization (and the installer's GPG signature when `gpg` is available)
 3. Clones this repository to `~/Workspace/corrupt952/dotfiles` and links `~/.config/mise` to `config/mise`
 4. Writes an empty `config/mise/config.local.toml` (gitignored) for machine-local settings
-5. Runs `mise bootstrap`: tools, dotfiles, plugin repositories, macOS settings, the Nix gc and optimise agents, the weekly cleanup agent
+5. Runs `mise bootstrap`: tools, dotfiles, plugin repositories, macOS settings, the Nix gc and optimise agents, the weekly cleanup agent, the system-wide open-file limit
 6. Installs Lix if it is missing
 7. Warns if 1Password for Mac is not installed
 

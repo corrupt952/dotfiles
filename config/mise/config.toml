@@ -140,6 +140,11 @@ args = ["-c", 'exec "$HOME/.local/libexec/weekly-diet"']
 start_calendar_interval = [{ weekday = 7, hour = 3, minute = 45 }]
 process_type = "Background"
 
+[bootstrap.macos.launchd.daemons.maxfiles]
+program = "/bin/launchctl"
+args = ["limit", "maxfiles", "1048576", "unlimited"]
+run_at_load = true
+
 [bootstrap.macos.dock]
 autohide = true
 largesize = 64
