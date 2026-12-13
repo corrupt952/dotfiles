@@ -166,6 +166,9 @@
   "remoteControlAtStartup": true,
   "sandbox": {
     "autoAllowBashIfSandboxed": true,
+    "credentials": {
+      "preset": "standard"
+    },
     "enableWeakerNetworkIsolation": true,
     "enabled": true,
     "excludedCommands": [
