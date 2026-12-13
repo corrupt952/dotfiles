@@ -137,6 +137,7 @@
       "effortLevel": "low"
     },
     "claude-opus-5-5": {
+      "autoCompactWindow": 900000,
       "effortLevel": "medium"
     }
   },
