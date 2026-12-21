@@ -42,7 +42,7 @@ gh = "2.103.3"
 "github:git-lfs/git-lfs" = "3.8.1"
 "github:newren/git-filter-repo" = "2.47.0"
 "github:tang3cko/Caim" = "2.1.2"
-jactionlint = { version = "2.3.0", workflow = "release.yaml" }
+arbitre = { version = "3.0.0", workflow = "release.yaml" }
 jq = "1.8.2"
 node = "26.13.0"
 "npm:cf" = "1.0.0-beta.25"
