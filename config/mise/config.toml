@@ -14,7 +14,7 @@ locked = true
 [tools]
 "aqua:1password/cli" = "2.41.1"
 arbitre = { version = "3.0.0", workflow = "release-v3.yaml" }
-aws-cli = { version = "2.44.2", symlink_bins = "true" }
+aws-cli = { version = "2.44.3", symlink_bins = "true" }
 bat = "0.27.0"
 bun = "1.4.5"
 cmake = "4.5.1"
