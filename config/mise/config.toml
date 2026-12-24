@@ -13,6 +13,7 @@ locked = true
 
 [tools]
 "aqua:1password/cli" = "2.41.1"
+arbitre = { version = "3.0.0", workflow = "release-v3.yaml" }
 aws-cli = { version = "2.39.0", symlink_bins = "true" }
 bat = "0.26.1"
 bun = "1.4.4"
@@ -42,7 +43,6 @@ gh = "2.103.3"
 "github:git-lfs/git-lfs" = "3.8.1"
 "github:newren/git-filter-repo" = "2.47.0"
 "github:tang3cko/Caim" = "2.1.2"
-jactionlint = { version = "2.3.0", workflow = "release.yaml" }
 jq = "1.8.2"
 node = "26.13.0"
 "npm:cf" = "1.0.0-beta.25"

@@ -38,8 +38,8 @@ jobs:
           mapfile -t scripts < <(find . -name '*.sh' -not -path './.git/*' | sort)
           shellcheck "${scripts[@]}"
 
-      - name: jactionlint
-        run: jactionlint --format github
+      - name: arbitre
+        run: arbitre --format github
 
       - name: zizmor
         run: zizmor .
