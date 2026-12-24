@@ -60,7 +60,7 @@ modules/                   # files deployed by [dotfiles], grouped by tool
 
 ## CI
 
-Pushes run shellcheck, [jactionlint](https://github.com/jdx/jactionlint), and [zizmor](https://zizmor.sh/), plus the tests for the Claude Code bash guard and the mise lock check; see `.github/workflows/ci.yaml`.
+Pushes run shellcheck, [arbitre](https://github.com/jdx/arbitre), and [zizmor](https://zizmor.sh/), plus the tests for the Claude Code bash guard and the mise lock check; see `.github/workflows/ci.yaml`.
 
 ## License
 
