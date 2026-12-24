@@ -10,6 +10,12 @@
       groupName: "mise tools",
     },
     {
+      description: "conda-forge can list a version before it has a macos-arm64 build, and mise lock then fails for the whole group",
+      matchManagers: ["mise"],
+      matchDepNames: ["conda:automake"],
+      groupName: null,
+    },
+    {
       matchManagers: ["mise"],
       matchDatasources: ["conda"],
       registryUrls: ["https://api.anaconda.org/package/conda-forge/"],

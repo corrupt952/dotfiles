@@ -27,7 +27,11 @@ def check(config_path: Path, lock_path: Path) -> list[str]:
         except ValueError as error:
             problems.append(str(error))
             continue
-        entries = [entry for entry in locked.get(name, []) if entry.get("version") == version]
+        entries = [
+            entry
+            for entry in locked.get(name, [])
+            if entry.get("version", "").removeprefix("v") == version.removeprefix("v")
+        ]
         if not entries:
             problems.append(f"{name}: {version} is not locked")
             continue

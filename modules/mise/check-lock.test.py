@@ -43,6 +43,10 @@ class CheckLockTests(unittest.TestCase):
         result = self.run_check('[tools]\nuv = { version = "0.13.5" }\n', LOCKED_UV)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_version_locked_without_its_v_prefix_passes(self):
+        result = self.run_check('[tools]\nuv = "v0.13.5"\n', LOCKED_UV)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_bump_without_lock_fails(self):
         result = self.run_check('[tools]\nuv = "0.13.6"\n', LOCKED_UV)
         self.assertEqual(result.returncode, 1)
