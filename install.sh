@@ -62,6 +62,7 @@ verify_mise() {
 
 download_mise_installer() {
   local work_dir="$1"
+  local gpg_status
 
   if ! command -v gpg >/dev/null 2>&1; then
     /usr/bin/curl --proto '=https' --tlsv1.2 -fsSL https://mise.run -o "$work_dir/install.sh"
@@ -73,9 +74,9 @@ download_mise_installer() {
     "https://keys.openpgp.org/vks/v1/by-fingerprint/$MISE_RELEASE_KEY" -o "$work_dir/release.asc"
   /bin/mkdir -m 700 "$work_dir/gnupg"
   GNUPGHOME="$work_dir/gnupg" gpg --batch --quiet --import "$work_dir/release.asc"
-  if ! GNUPGHOME="$work_dir/gnupg" gpg --batch --status-fd 1 \
-    --output "$work_dir/install.sh" --decrypt "$work_dir/install.sh.sig" 2>/dev/null \
-    | /usr/bin/grep -q "^\[GNUPG:\] VALIDSIG .*$MISE_RELEASE_KEY"; then
+  if ! gpg_status="$(GNUPGHOME="$work_dir/gnupg" gpg --batch --status-fd 1 \
+    --output "$work_dir/install.sh" --decrypt "$work_dir/install.sh.sig" 2>/dev/null)" \
+    || ! /usr/bin/grep -q "^\[GNUPG:\] VALIDSIG .*$MISE_RELEASE_KEY" <<<"$gpg_status"; then
     echo "The mise installer is not signed by the mise release key." >&2
     exit 1
   fi
