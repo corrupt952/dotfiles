@@ -203,13 +203,13 @@ signer = "sigstore-oidc:https://github.com/jdx/arbitre/.github/workflows/release
 repository_ids = { repository = "1404951382" }
 
 [[tools.aws-cli]]
-version = "2.44.2"
+version = "2.44.3"
 backend = "aqua:aws/aws-cli"
-specifiers = ["2.44.2"]
+specifiers = ["2.44.3"]
 
 [tools.aws-cli."platforms.macos-arm64"]
-checksum = "sha256:196fd50389d71e8438d1a183e67ab7a30133bfebb1c3b74c6d494cdd8fa1b9de"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.2.pkg"
+checksum = "sha256:c7ca3948c42874f2e9b53c5169b9762a2d1015e438fc1e70ff84756fda604512"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.3.pkg"
 
 [[tools.bat]]
 version = "0.27.0"
